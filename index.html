@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduQuiz Portal — College Quiz Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" id="navBrandBtn" style="cursor: pointer;">
+        <span class="logo-icon">⚡</span> EduQuiz
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-target="screen-landing">Home</button>
+        <button class="nav-btn" data-target="screen-dashboard">Dashboard</button>
+        <button class="nav-btn" data-target="screen-history">History</button>
+        <button class="nav-btn" data-target="screen-leaderboard">Leaderboard</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </div>
+    <div class="mobile-nav-links" id="mobileNavLinks">
+        <button class="nav-btn active" data-target="screen-landing">Home</button>
+        <button class="nav-btn" data-target="screen-dashboard">Dashboard</button>
+        <button class="nav-btn" data-target="screen-history">History</button>
+        <button class="nav-btn" data-target="screen-leaderboard">Leaderboard</button>
+    </div>
+  </nav>
+
+  <!-- ========== SCREEN 1: LANDING (Scrollable) ========== -->
+  <div id="screen-landing" class="screen active scrollable-screen">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="landing-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="logo-badge">Welcome to EduQuiz</div>
+          <h1 class="landing-title">Master Your <span class="accent">Subjects</span><br/>Ace Every Exam</h1>
+          <p class="landing-sub">College-level quiz portal with timed MCQs based on your actual syllabus — with analytics, leaderboards & certificates.</p>
+          <div class="subject-pills-preview">
+            <span class="spill">💻 C Programming</span>
+            <span class="spill">🌐 FEE</span>
+            <span class="spill">⚡ DECA</span>
+            <span class="spill">📐 Maths</span>
+            <span class="spill">🖥️ OSLF</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="setup-card">
+            <h2>Start a Quiz</h2>
+            <div class="form-row">
+              <label>Your Name</label>
+              <input type="text" id="userName" placeholder="Enter your name..." maxlength="30"/>
+            </div>
+            <div class="form-row">
+              <label>Subject</label>
+              <select id="subjectSelect">
+                <option value="c_programming">💻 C Programming</option>
+                <option value="fee">🌐 Frontend (FEE)</option>
+                <option value="deca">⚡ Electronics (DECA)</option>
+                <option value="maths">📐 Mathematics</option>
+                <option value="oslf">🖥️ Operating System (OSLF)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Difficulty</label>
+              <div class="difficulty-btns">
+                <button class="diff-btn active" data-diff="easy">🟢 Easy</button>
+                <button class="diff-btn" data-diff="medium">🟡 Medium</button>
+                <button class="diff-btn" data-diff="hard">🔴 Hard</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Questions</label>
+              <div class="qty-btns">
+                <button class="qty-btn active" data-qty="5">5</button>
+                <button class="qty-btn" data-qty="10">10</button>
+                <button class="qty-btn" data-qty="15">15</button>
+              </div>
+            </div>
+            <button id="startBtn" class="btn-primary">Start Quiz →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="section-container">
+        <h2 class="section-title">Why Choose EduQuiz?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Syllabus Aligned</h3>
+            <p>Questions are carefully crafted based on your exact college syllabus to ensure maximum relevance.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Deep Analytics</h3>
+            <p>Track your performance over time with visual graphs and detailed statistics on our dashboard.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎓</div>
+            <h3>Certificates</h3>
+            <p>Earn verifiable certificates for your top performances to showcase your knowledge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works-section">
+      <div class="section-container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-container">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Choose Subject</h3>
+            <p>Select from our range of technical and core subjects.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Take the Quiz</h3>
+            <p>Answer multiple-choice questions before the timer runs out.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Analyze Results</h3>
+            <p>View your performance, review answers, and check the dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>&copy; 2026 EduQuiz Portal. Built for college students.</p>
+    </footer>
+  </div>
+
+  <!-- ========== SCREEN 2: QUIZ ========== -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-container">
+      <div class="quiz-topbar">
+        <button id="quitQuizBtn" class="btn-quit">✕ Quit</button>
+        <div class="quiz-meta">
+          <span id="subjectTag" class="tag"></span>
+          <span id="diffTag" class="tag tag-diff"></span>
+        </div>
+        <div class="timer-ring">
+          <svg viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" class="ring-bg"/>
+            <circle cx="22" cy="22" r="18" class="ring-fg" id="timerRing"/>
+          </svg>
+          <span id="timerDisplay">30</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+        <span id="progressLabel">1 / 10</span>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="q-number" id="qNumber">Q1</div>
+        <p class="q-text" id="qText">Question goes here...</p>
+        <div class="options-grid" id="optionsGrid"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="prevBtn" class="btn-nav" disabled>← Prev</button>
+        <div class="q-dots" id="qDots"></div>
+        <button id="nextBtn" class="btn-nav">Next →</button>
+      </div>
+
+      <button id="submitBtn" class="btn-submit hidden">Submit Quiz ✓</button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 3: RESULT ========== -->
+  <div id="screen-result" class="screen">
+    <div class="result-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+    </div>
+    <div class="result-content">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <h2 id="resultTitle">Excellent!</h2>
+
+      <div class="result-main-grid">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="score-ring-bg"/>
+            <circle cx="60" cy="60" r="50" class="score-ring-fg" id="scoreRingFg"/>
+          </svg>
+          <div class="score-inner">
+            <span id="scorePercent">80%</span>
+            <small id="scoreRaw">8/10</small>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat stat-correct">
+            <span id="statCorrect">8</span>
+            <small>Correct</small>
+          </div>
+          <div class="stat stat-wrong">
+            <span id="statWrong">2</span>
+            <small>Wrong</small>
+          </div>
+          <div class="stat stat-skipped">
+            <span id="statSkipped">0</span>
+            <small>Skipped</small>
+          </div>
+          <div class="stat stat-time">
+            <span id="statTime">1:45</span>
+            <small>Time</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="reviewBtn" class="btn-secondary">🔍 Review Answers</button>
+        <button id="certBtn" class="btn-primary">🎓 Certificate</button>
+      </div>
+      <div class="result-actions" style="margin-top:10px">
+        <button id="retryBtn" class="btn-ghost">↺ Try Again</button>
+        <button id="homeBtn" class="btn-ghost">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 4: REVIEW ========== -->
+  <div id="screen-review" class="screen">
+    <div class="content-container">
+      <div class="review-header">
+        <button id="backFromReview" class="btn-back">← Back to Results</button>
+        <h2>📝 Answer Review</h2>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 5: LEADERBOARD ========== -->
+  <div id="screen-leaderboard" class="screen">
+    <div class="content-container">
+      <div class="review-header">
+        <button id="backFromLeader" class="btn-back">← Back to Home</button>
+        <h2>🏆 Leaderboard</h2>
+      </div>
+      <div class="lb-filters">
+        <select id="lbSubjectFilter">
+          <option value="all">All Subjects</option>
+          <option value="c_programming">C Programming</option>
+          <option value="fee">Frontend (FEE)</option>
+          <option value="deca">Electronics (DECA)</option>
+          <option value="maths">Mathematics</option>
+          <option value="oslf">Operating System (OSLF)</option>
+        </select>
+      </div>
+      <div id="leaderboardList" class="lb-list"></div>
+      <button id="clearLb" class="btn-ghost" style="margin:24px auto;display:block">🗑 Clear Leaderboard</button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 6: HISTORY ========== -->
+  <div id="screen-history" class="screen">
+    <div class="content-container">
+      <div class="review-header">
+        <button id="backFromHistory" class="btn-back">← Back to Home</button>
+        <h2>📋 Test History</h2>
+      </div>
+      <div class="history-filter-row">
+        <select id="historySubjectFilter">
+          <option value="all">All Subjects</option>
+          <option value="c_programming">C Programming</option>
+          <option value="fee">Frontend (FEE)</option>
+          <option value="deca">Electronics (DECA)</option>
+          <option value="maths">Mathematics</option>
+          <option value="oslf">Operating System (OSLF)</option>
+        </select>
+        <button id="clearHistory" class="btn-ghost-sm">🗑 Clear All</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 7: DASHBOARD ========== -->
+  <div id="screen-dashboard" class="screen">
+    <div class="content-container">
+      <div class="review-header">
+        <button id="backFromDashboard" class="btn-back">← Back to Home</button>
+        <h2>📊 Analytics Dashboard</h2>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Summary Cards -->
+        <div class="dash-card dash-stat-card">
+          <div class="dash-stat-icon">🎯</div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-value" id="dashTotalAttempts">0</div>
+            <div class="dash-stat-label">Total Attempts</div>
+          </div>
+        </div>
+        <div class="dash-card dash-stat-card">
+          <div class="dash-stat-icon">📈</div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-value" id="dashAvgScore">0%</div>
+            <div class="dash-stat-label">Avg. Score</div>
+          </div>
+        </div>
+        <div class="dash-card dash-stat-card">
+          <div class="dash-stat-icon">🏆</div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-value" id="dashBestScore">0%</div>
+            <div class="dash-stat-label">Best Score</div>
+          </div>
+        </div>
+        <div class="dash-card dash-stat-card">
+          <div class="dash-stat-icon">⏱️</div>
+          <div class="dash-stat-info">
+            <div class="dash-stat-value" id="dashTotalTime">0m</div>
+            <div class="dash-stat-label">Total Study Time</div>
+          </div>
+        </div>
+
+        <!-- Line Chart: Performance History -->
+        <div class="dash-card dash-chart-card chart-wide">
+          <div class="dash-chart-title">📈 Performance Trend (Last 10 Quizzes)</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="performanceChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Bar Chart: Score by Subject -->
+        <div class="dash-card dash-chart-card">
+          <div class="dash-chart-title">📊 Average Score by Subject</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="subjectChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- Doughnut Chart: Questions Breakdown -->
+        <div class="dash-card dash-chart-card">
+          <div class="dash-chart-title">📝 Overall Accuracy</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="accuracyChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: CERTIFICATE ========== -->
+  <div id="certModal" class="modal-overlay hidden">
+    <div class="cert-wrap">
+      <div class="certificate" id="certificate">
+        <div class="cert-border">
+          <div class="cert-top-badge">⚡ EduQuiz Portal</div>
+          <p class="cert-sub">This is to certify that</p>
+          <h2 class="cert-name" id="certName">Student Name</h2>
+          <p class="cert-body">has successfully completed the</p>
+          <h3 class="cert-subject" id="certSubject">C Programming Quiz</h3>
+          <p class="cert-body">on <span id="certDifficulty">Medium</span> difficulty</p>
+          <div class="cert-score-row">
+            <div class="cert-score-box">
+              <span id="certScore">80%</span>
+              <small>Score</small>
+            </div>
+            <div class="cert-score-box">
+              <span id="certGrade">A</span>
+              <small>Grade</small>
+            </div>
+          </div>
+          <p class="cert-date" id="certDate">11 May 2026</p>
+          <div class="cert-sig">
+            <div class="sig-line">EduQuiz Academy</div>
+            <small>Issued by EduQuiz Portal</small>
+          </div>
+        </div>
+      </div>
+      <div class="cert-actions">
+        <button id="printCert" class="btn-primary">🖨 Print / Save PDF</button>
+        <button id="closeCert" class="btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
